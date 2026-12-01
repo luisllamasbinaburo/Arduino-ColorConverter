@@ -6,186 +6,189 @@ Licensed under the Apache License, Version 2.0 (the "License"); you may not use 
 
 Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License
  ****************************************************/
- 
+
 #include "ColorConverterLib.h"
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
 
-void ColorConverter::RgbToHsv(uint8_t red, uint8_t green, uint8_t blue, double& hue, double& saturation, double& value)
+void ColorConverter::RgbToHsv(uint8_t red, uint8_t green, uint8_t blue, double &hue, double &saturation, double &value)
 {
-	auto rd = static_cast<double>(red) / 255;
-	auto gd = static_cast<double>(green) / 255;
-	auto bd = static_cast<double>(blue) / 255;
-	auto max = threeway_max(rd, gd, bd), min = threeway_min(rd, gd, bd);
-	 
-	value = max;
+	double rd = red / 255.0;
+	double gd = green / 255.0;
+	double bd = blue / 255.0;
+	double max = threeway_max(rd, gd, bd);
+	double min = threeway_min(rd, gd, bd);
+	double d = max - min;
 
-	auto d = max - min;
+	value = max;
 	saturation = max == 0 ? 0 : d / max;
 
 	hue = 0;
-	if (max != min)
+	if (d > 0)
 	{
-		if (max == rd)
-		{
-			hue = (gd - bd) / d + (gd < bd ? 6 : 0);
-		}
-		else if (max == gd)
-		{
-			hue = (bd - rd) / d + 2;
-		}
-		else if (max == bd)
-		{
-			hue = (rd - gd) / d + 4;
-		}
+		if (max == rd)      hue = (gd - bd) / d + (gd < bd ? 6 : 0);
+		else if (max == gd) hue = (bd - rd) / d + 2;
+		else                hue = (rd - gd) / d + 4;
 		hue /= 6;
 	}
 }
 
-
-void ColorConverter::RgbToHsl(uint8_t red, uint8_t green, uint8_t blue, double& hue, double& saturation, double& lighting)
+void ColorConverter::RgbToHsl(uint8_t red, uint8_t green, uint8_t blue, double &hue, double &saturation, double &lightness)
 {
-	auto rd = static_cast<double>(red) / 255;
-	auto gd = static_cast<double>(green) / 255;
-	auto bd = static_cast<double>(blue) / 255;
+	double rd = red / 255.0;
+	double gd = green / 255.0;
+	double bd = blue / 255.0;
+	double max = threeway_max(rd, gd, bd);
+	double min = threeway_min(rd, gd, bd);
+	double d = max - min;
 
-	auto max = threeway_max(rd, gd, bd);
-	auto min = threeway_min(rd, gd, bd);
+	lightness = (max + min) / 2;
+	hue = 0;
+	saturation = 0;
 
-	double h, s, l = (max + min) / 2;
-
-	if (max == min)
+	if (d > 0)
 	{
-		h = s = 0; // achromatic
+		saturation = lightness > 0.5 ? d / (2 - max - min) : d / (max + min);
+		if (max == rd)      hue = (gd - bd) / d + (gd < bd ? 6 : 0);
+		else if (max == gd) hue = (bd - rd) / d + 2;
+		else                hue = (rd - gd) / d + 4;
+		hue /= 6;
 	}
-	else
-	{
-		auto d = max - min;
-		s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-		if (max == rd)
-		{
-			h = (gd - bd) / d + (gd < bd ? 6 : 0);
-		}
-		else if (max == gd)
-		{
-			h = (bd - rd) / d + 2;
-		}
-		else if (max == bd)
-		{
-			h = (rd - gd) / d + 4;
-		}
-		h /= 6;
-	}
-
-	hue = h;
-	saturation = s;
-	lighting = l;
 }
 
-void ColorConverter::HsvToRgb(double hue, double saturation, double value, uint8_t& red, uint8_t& green, uint8_t& blue)
+void ColorConverter::HsvToRgb(double hue, double saturation, double value, uint8_t &red, uint8_t &green, uint8_t &blue)
 {
+	hue = wrapHue(hue);
+	saturation = clamp01(saturation);
+	value = clamp01(value);
+
+	int i = static_cast<int>(hue * 6);
+	double f = hue * 6 - i;
+	double p = value * (1 - saturation);
+	double q = value * (1 - f * saturation);
+	double t = value * (1 - (1 - f) * saturation);
+
 	double r, g, b;
-
-	auto i = static_cast<int>(hue * 6);
-	auto f = hue * 6 - i;
-	auto p = value * (1 - saturation);
-	auto q = value * (1 - f * saturation);
-	auto t = value * (1 - (1 - f) * saturation);
-
 	switch (i % 6)
 	{
-	case 0: r = value , g = t , b = p;
-		break;
-	case 1: r = q , g = value , b = p;
-		break;
-	case 2: r = p , g = value , b = t;
-		break;
-	case 3: r = p , g = q , b = value;
-		break;
-	case 4: r = t , g = p , b = value;
-		break;
-	case 5: r = value , g = p , b = q;
-		break;
+	case 0:  r = value; g = t;     b = p;     break;
+	case 1:  r = q;     g = value; b = p;     break;
+	case 2:  r = p;     g = value; b = t;     break;
+	case 3:  r = p;     g = q;     b = value; break;
+	case 4:  r = t;     g = p;     b = value; break;
+	default: r = value; g = p;     b = q;     break;
 	}
 
-	red = static_cast<uint8_t>(r * 255);
-	green = static_cast<uint8_t>(g * 255);
-	blue = static_cast<uint8_t>(b * 255);
+	red = toByte(r);
+	green = toByte(g);
+	blue = toByte(b);
 }
 
-
-void ColorConverter::HslToRgb(double hue, double saturation, double lightness, uint8_t& red, uint8_t& green, uint8_t& blue)
+void ColorConverter::HslToRgb(double hue, double saturation, double lightness, uint8_t &red, uint8_t &green, uint8_t &blue)
 {
-	double r, g, b;
+	hue = wrapHue(hue);
+	saturation = clamp01(saturation);
+	lightness = clamp01(lightness);
 
+	double r, g, b;
 	if (saturation == 0)
 	{
-		r = g = b = lightness; // achromatic
+		r = g = b = lightness; // achromatic (grey)
 	}
 	else
 	{
-		auto q = lightness < 0.5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
-		auto p = 2 * lightness - q;
+		double q = lightness < 0.5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
+		double p = 2 * lightness - q;
 		r = hue2rgb(p, q, hue + 1 / 3.0);
 		g = hue2rgb(p, q, hue);
 		b = hue2rgb(p, q, hue - 1 / 3.0);
 	}
 
-	red = static_cast<uint8_t>(r * 255);
-	green = static_cast<uint8_t>(g * 255);
-	blue = static_cast<uint8_t>(b * 255);
+	red = toByte(r);
+	green = toByte(g);
+	blue = toByte(b);
 }
 
-void ColorConverter::TemperatureToRgb(int kelvin, uint8_t& red, uint8_t& green, uint8_t& blue)
+// Approximation of the black body color by Tanner Helland.
+// Valid from 1000 K to 40000 K.
+void ColorConverter::TemperatureToRgb(long kelvin, uint8_t &red, uint8_t &green, uint8_t &blue)
 {
-	auto temp = kelvin / 100;
+	long k = kelvin;
+	if (k < 1000) k = 1000;
+	if (k > 40000L) k = 40000L;
+	double temp = k / 100.0;
 
+	double r, g, b;
 	if (temp <= 66)
 	{
-		red = 255;
-		green = 99.4708025861 * log(temp) - 161.1195681661;
-
-		if (temp <= 19)
-		{
-			blue = 0;
-		}
-		else
-		{
-			blue = 138.5177312231 * log(temp - 10) - 305.0447927307;
-		}
+		r = 255;
+		g = 99.4708025861 * log(temp) - 161.1195681661;
+		b = temp <= 19 ? 0 : 138.5177312231 * log(temp - 10) - 305.0447927307;
 	}
 	else
 	{
-		red = 329.698727446 * pow(temp - 60, -0.1332047592);
-		green = 288.1221695283 * pow(temp - 60, -0.0755148492);
-		blue = 255;
+		r = 329.698727446 * pow(temp - 60, -0.1332047592);
+		g = 288.1221695283 * pow(temp - 60, -0.0755148492);
+		b = 255;
+	}
+
+	red = toByte(r / 255);
+	green = toByte(g / 255);
+	blue = toByte(b / 255);
+}
+
+void ColorConverter::HexToRgb(const char *hex, uint8_t &red, uint8_t &green, uint8_t &blue)
+{
+	if (hex == nullptr) hex = "";
+	if (hex[0] == '#') hex++;
+
+	unsigned long number = strtoul(hex, nullptr, 16);
+
+	if (strlen(hex) == 3)
+	{
+		// Short form "RGB" -> "RRGGBB"
+		red = ((number >> 8) & 0xF) * 0x11;
+		green = ((number >> 4) & 0xF) * 0x11;
+		blue = (number & 0xF) * 0x11;
+	}
+	else
+	{
+		red = (number >> 16) & 0xFF;
+		green = (number >> 8) & 0xFF;
+		blue = number & 0xFF;
 	}
 }
 
-void ColorConverter::HexToRgb(String hex, uint8_t& red, uint8_t& green, uint8_t& blue)
+void ColorConverter::HexToRgb(const String &hex, uint8_t &red, uint8_t &green, uint8_t &blue)
 {
-	long number;
-	if(hex[0] == '#')  number = strtol(&hex[1], nullptr, 16);
-	else number = strtol(&hex[0], nullptr, 16);
-	red = number >> 16;
-	green = number >> 8 & 0xFF;
-	blue = number & 0xFF;
+	HexToRgb(hex.c_str(), red, green, blue);
 }
 
 void ColorConverter::RgbToHex(uint8_t red, uint8_t green, uint8_t blue, String &hex)
 {
-	char hexArray[6] = { 0 };
-	sprintf(hexArray, "%02X%02X%02X", red, green, blue);
-	hex = hexArray;
+	static const char digits[] = "0123456789ABCDEF";
+	char buffer[7];
+	buffer[0] = digits[red >> 4];
+	buffer[1] = digits[red & 0xF];
+	buffer[2] = digits[green >> 4];
+	buffer[3] = digits[green & 0xF];
+	buffer[4] = digits[blue >> 4];
+	buffer[5] = digits[blue & 0xF];
+	buffer[6] = '\0';
+	hex = buffer;
 }
 
-
-double inline ColorConverter::threeway_max(double a, double b, double c)
+double ColorConverter::threeway_max(double a, double b, double c)
 {
-	return max(a, max(b, c));
+	double m = a > b ? a : b;
+	return m > c ? m : c;
 }
 
-double inline ColorConverter::threeway_min(double a, double b, double c)
+double ColorConverter::threeway_min(double a, double b, double c)
 {
-	return min(a, min(b, c));
+	double m = a < b ? a : b;
+	return m < c ? m : c;
 }
 
 double ColorConverter::hue2rgb(double p, double q, double t)
@@ -198,3 +201,20 @@ double ColorConverter::hue2rgb(double p, double q, double t)
 	return p;
 }
 
+double ColorConverter::clamp01(double x)
+{
+	if (x < 0) return 0;
+	if (x > 1) return 1;
+	return x;
+}
+
+double ColorConverter::wrapHue(double hue)
+{
+	hue -= floor(hue); // 1.25 -> 0.25, -0.25 -> 0.75
+	return hue >= 1 ? 0 : hue;
+}
+
+uint8_t ColorConverter::toByte(double x)
+{
+	return static_cast<uint8_t>(clamp01(x) * 255 + 0.5);
+}
