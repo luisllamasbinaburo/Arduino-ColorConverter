@@ -1,0 +1,24 @@
+{
+  "name": "ColorConverter",
+  "version": "1.2.0",
+  "description": "Convert colors between RGB, HSV, HSL, hex strings and color temperature (kelvin). Static functions, no dependencies, works on any board.",
+  "keywords": "color, rgb, hsv, hsl, hex, kelvin, color temperature, led, rgb led",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luisllamasbinaburo/Arduino-ColorConverter.git"
+  },
+  "authors": [
+    {
+      "name": "Luis Llamas",
+      "url": "https://www.luisllamas.es",
+      "maintainer": true
+    }
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/luisllamasbinaburo/Arduino-ColorConverter",
+  "frameworks": "arduino",
+  "platforms": "*",
+  "export": {
+    "exclude": ["tools", "docs", "extras"]
+  }
+}

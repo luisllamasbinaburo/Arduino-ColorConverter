@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#16243d"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1280" height="440" rx="18" fill="url(#bg)"/>
+  <line x1="499.2" y1="182.5" x2="330.8" y2="137.5" stroke="#64748b" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="320.0" y="135.0" width="190" height="50" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="415.0" y="155.0" font-size="14" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">RgbToHsv()</text>
+  <text x="415.0" y="176.0" font-size="14" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">HsvToRgb()</text>
+  <line x1="499.2" y1="257.5" x2="330.8" y2="302.5" stroke="#64748b" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="320.0" y="255.0" width="190" height="50" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="415.0" y="275.0" font-size="14" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">RgbToHsl()</text>
+  <text x="415.0" y="296.0" font-size="14" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">HslToRgb()</text>
+  <line x1="780.8" y1="182.5" x2="949.2" y2="137.5" stroke="#64748b" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <rect x="770.0" y="135.0" width="190" height="50" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="865.0" y="155.0" font-size="14" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">RgbToHex()</text>
+  <text x="865.0" y="176.0" font-size="14" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">HexToRgb()</text>
+  <line x1="780.8" y1="257.5" x2="949.2" y2="302.5" stroke="#64748b" stroke-width="2.5" marker-start="url(#arrow)"/>
+  <rect x="770.0" y="265.0" width="190" height="30" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="865.0" y="285.0" font-size="14" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">TemperatureToRgb()</text>
+  <rect x="505" y="162" width="270" height="116" rx="14" fill="#111c30" stroke="#60a5fa" stroke-width="2.5"/>
+  <rect x="523" y="192" width="56" height="56" rx="10" fill="#326496" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="595" y="202" font-size="20" font-weight="700" fill="#f8fafc">RGB</text>
+  <text x="595" y="230" font-size="15" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">50, 100, 150</text>
+  <text x="595" y="254" font-size="13" fill="#94a3b8">uint8_t  0 ... 255</text>
+  <rect x="55" y="42" width="270" height="116" rx="14" fill="#111c30" stroke="#334155" stroke-width="1.5"/>
+  <rect x="73" y="72" width="56" height="56" rx="10" fill="#326496" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="145" y="82" font-size="20" font-weight="700" fill="#f8fafc">HSV</text>
+  <text x="145" y="110" font-size="15" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">0.583, 0.667, 0.588</text>
+  <text x="145" y="134" font-size="13" fill="#94a3b8">double  0.0 ... 1.0</text>
+  <rect x="55" y="282" width="270" height="116" rx="14" fill="#111c30" stroke="#334155" stroke-width="1.5"/>
+  <rect x="73" y="312" width="56" height="56" rx="10" fill="#326496" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="145" y="322" font-size="20" font-weight="700" fill="#f8fafc">HSL</text>
+  <text x="145" y="350" font-size="15" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">0.583, 0.500, 0.392</text>
+  <text x="145" y="374" font-size="13" fill="#94a3b8">double  0.0 ... 1.0</text>
+  <rect x="955" y="42" width="270" height="116" rx="14" fill="#111c30" stroke="#334155" stroke-width="1.5"/>
+  <rect x="973" y="72" width="56" height="56" rx="10" fill="#326496" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="1045" y="82" font-size="20" font-weight="700" fill="#f8fafc">HEX</text>
+  <text x="1045" y="110" font-size="15" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">"326496"</text>
+  <text x="1045" y="134" font-size="13" fill="#94a3b8">"#RRGGBB"  "#RGB"</text>
+  <rect x="955" y="282" width="270" height="116" rx="14" fill="#111c30" stroke="#334155" stroke-width="1.5"/>
+  <rect x="973" y="312" width="56" height="56" rx="10" fill="#FFA757" stroke="#ffffff" stroke-opacity="0.15"/>
+  <text x="1045" y="322" font-size="20" font-weight="700" fill="#f8fafc">KELVIN</text>
+  <text x="1045" y="350" font-size="15" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace">2700</text>
+  <text x="1045" y="374" font-size="13" fill="#94a3b8">1000 ... 40000 K</text>
+</svg>

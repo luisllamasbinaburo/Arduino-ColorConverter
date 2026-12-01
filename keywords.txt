@@ -10,12 +10,10 @@ ColorConverter	KEYWORD1
 #######################################
 # Methods and Functions (KEYWORD2)
 #######################################
-RgbToHsl	KEYWORD2
-HslToRgb	KEYWORD2
 RgbToHsv	KEYWORD2
+RgbToHsl	KEYWORD2
 HsvToRgb	KEYWORD2
+HslToRgb	KEYWORD2
 TemperatureToRgb	KEYWORD2
-
-#######################################
-# Constants (LITERAL1)
-#######################################
+HexToRgb	KEYWORD2
+RgbToHex	KEYWORD2
